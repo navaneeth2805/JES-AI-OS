@@ -1,0 +1,1 @@
+{"name":"Practice notes","steps":[{"kind":"file_write","name":"practice.txt","text":"Hello JES — മലയാളം"},{"kind":"file_copy","name":"practice.txt","destination":"practice-copy.txt"},{"kind":"file_read","name":"practice-copy.txt"}]}

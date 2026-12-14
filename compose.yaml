@@ -1,0 +1,21 @@
+services:
+  jes:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      JES_ACCOUNTS: "1"
+      JES_OPEN_SIGNUP: "${JES_OPEN_SIGNUP:-0}"
+      JES_OLLAMA_URL: "${JES_OLLAMA_URL:-http://host.docker.internal:11434}"
+      JES_ALLOWED_MODELS: "${JES_ALLOWED_MODELS:-qwen3:4b-instruct,qwen3:1.7b,gemma3:4b}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - jes-data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+volumes:
+  jes-data:

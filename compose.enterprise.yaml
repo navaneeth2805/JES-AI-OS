@@ -1,0 +1,21 @@
+# Optional overlay: docker compose -f compose.yaml -f compose.enterprise.yaml up --build
+services:
+  jes:
+    environment:
+      JES_QUEUE: "1"
+      JES_ALLOWED_HOSTS: "localhost,127.0.0.1,jes"
+      JES_WORKER_TOKEN: "${JES_WORKER_TOKEN:?Set a strong worker secret}"
+  inference-worker:
+    build: .
+    command: ["python", "inference_worker.py"]
+    environment:
+      JES_COORDINATOR: "http://jes:8765"
+      JES_WORKER_OLLAMA_URL: "${JES_WORKER_OLLAMA_URL:-http://host.docker.internal:11434}"
+      JES_TRUST_CONTAINER_NETWORK: "1"
+      JES_WORKER_TOKEN: "${JES_WORKER_TOKEN:?Set a strong worker secret}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    restart: unless-stopped

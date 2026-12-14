@@ -1,0 +1,6 @@
+[
+  {"prompt":"What is a stack in computer science?","answer":"A last-in, first-out data structure.","language":"en","split":"train"},
+  {"prompt":"ഒരു ക്യൂ എന്താണ്?","answer":"ആദ്യം ചേർക്കുന്ന ഘടകം ആദ്യം പുറത്തെടുക്കുന്ന ഡാറ്റാ ഘടനയാണ് ക്യൂ.","language":"ml","split":"train"},
+  {"prompt":"What is 7 multiplied by 8? Answer with the number only.","answer":"56","language":"en","split":"eval"},
+  {"prompt":"കേരളത്തിന്റെ തലസ്ഥാനം ഏതാണ്? ഒരു വാക്കിൽ ഉത്തരം നൽകുക.","answer":"തിരുവനന്തപുരം","language":"ml","split":"eval"}
+]

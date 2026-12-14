@@ -1,0 +1,13 @@
+{
+  "requests": 100,
+  "concurrency": 8,
+  "status_counts": {
+    "200": 100
+  },
+  "elapsed_seconds": 0.322,
+  "requests_per_second": 310.42,
+  "p50_ms": 14.82,
+  "p95_ms": 37.4,
+  "endpoint": "/api/platform/status",
+  "note": "HTTP overhead only; no model inference"
+}

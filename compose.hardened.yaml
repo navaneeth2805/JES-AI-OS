@@ -1,0 +1,17 @@
+# Optional hardening overlay. Requires an independently configured HTTPS reverse proxy.
+services:
+  jes:
+    environment:
+      JES_HARDENED: "1"
+      JES_SECURE_COOKIE: "1"
+      JES_OPEN_SIGNUP: "0"
+      JES_SETUP_SECRET: "${JES_SETUP_SECRET:?Set a private first-admin secret of at least 32 characters}"
+      JES_ALLOWED_HOSTS: "${JES_ALLOWED_HOSTS:?Configure exact allowed hosts}"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

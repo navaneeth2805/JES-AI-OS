@@ -1,0 +1,64 @@
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+models/
+.env
+
+# Python environments
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# API keys and credentials
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+credentials.json
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Private user information
+data/
+backups/
+logs/
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# AI model weights
+models/
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# Build files
+node_modules/
+dist/
+build/
+.gradle/
+*.apk
+*.ipa
+*.zip
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

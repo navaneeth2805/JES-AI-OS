@@ -1,0 +1,14 @@
+{
+  "python_tests": 259,
+  "previous_tests": 247,
+  "phase19_tests": 12,
+  "pytest_output": "259 passed in 38.91s",
+  "game_logic": "two passed",
+  "companion_cache": "passed",
+  "python_compilation": "passed",
+  "javascript_syntax": "passed",
+  "html_duplicate_ids": "none",
+  "live_ollama": "not tested",
+  "docker": "not tested",
+  "windows": "not tested"
+}
