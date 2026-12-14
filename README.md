@@ -2,6 +2,265 @@
 
 See [HYBRID.md](HYBRID.md) for the new cloud providers, upgrade steps, data privacy, usage allowances and council. All Phase 20 local features remain.
 
+## Quick Start - Run JES AI OS 2.1
+
+JES AI OS is a local-first hybrid AI platform containing
+all 21 development phases and 500 specialist AI roles.
+
+You only need one installation to access all included phases.
+
+### System Requirements
+
+- Windows 10/11, Linux or macOS
+- Python 3.11 or 3.12 recommended
+- Git
+- Ollama
+- Sufficient RAM, disk space and optional GPU
+- Internet connection for initial installation
+
+### Step 1 - Download the project
+
+```powershell
+git clone https://github.com/navaneeth2805/JES-AI-OS.git
+cd JES-AI-OS
+```
+
+### Step 2 - Install required dependencies
+
+```powershell
+.\install.cmd
+```
+
+Download the required software if not installed:
+
+- Python: https://www.python.org/downloads/
+- Git: https://git-scm.com/downloads
+- Ollama: https://ollama.com/download
+
+### Step 3 - Download local AI models
+
+Start the Ollama application before downloading models.
+
+```powershell
+ollama pull qwen3:4b-instruct
+ollama pull gemma3:4b
+ollama pull nomic-embed-text
+```
+
+Optional Gemma 4 model, subject to hardware support:
+
+```powershell
+ollama pull gemma4:e2b
+```
+
+Verify installed models:
+
+```powershell
+ollama list
+```
+
+### Step 4 - Start JES AI OS
+
+```powershell
+.\start.cmd
+```
+
+Open the chatbot:
+
+http://127.0.0.1:8765
+
+Product website:
+
+http://127.0.0.1:8765/product
+
+Mobile web companion:
+
+http://127.0.0.1:8765/static/companion/index.html
+
+Keep the terminal running while using JES AI.
+
+Press Ctrl+C to stop the server.
+
+### Step 5 - Enable Hybrid AI Intelligence
+
+Stop the existing JES server before starting hybrid mode.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start-hybrid.ps1
+```
+
+The application will request API keys and exact model IDs
+for the supported providers.
+
+Press Enter to skip any provider.
+
+| Provider | Model Family | API Console |
+| --- | --- | --- |
+| OpenAI | GPT / ChatGPT | https://platform.openai.com/api-keys |
+| Anthropic | Claude | https://console.anthropic.com/ |
+| Google | Gemini / hosted Gemma | https://aistudio.google.com/apikey |
+| xAI | Grok | https://console.x.ai/ |
+| Ollama | Local Models | No API key required |
+
+Cloud APIs may involve additional charges.
+Local Ollama models do not require paid API access.
+
+Never commit API keys to GitHub.
+
+Cloud requests require explicit approval.
+Cloud document, attachment and memory retrieval are disabled.
+
+### Step 6 - Install optional advanced features
+
+#### Voice Intelligence
+
+```powershell
+.\setup-voice.cmd
+```
+
+#### Browser Automation
+
+```powershell
+.\setup-browser.cmd
+```
+
+#### Security and Backup Encryption
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-security.txt
+```
+
+#### MCP Agent Integration
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-mcp.txt
+```
+
+#### Multimedia Intelligence
+
+Install FFmpeg and optionally eSpeak NG:
+
+- https://ffmpeg.org/download.html
+- https://github.com/espeak-ng/espeak-ng
+
+Add the executables to your system PATH.
+
+#### AI Model Training
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-training.txt
+.\.venv\Scripts\python.exe training_probe.py
+```
+
+Training requires compatible hardware and model weights.
+Optional AI dependencies may require Python 3.11 or 3.12.
+
+### Step 7 - Available Operating Modes
+
+Use only one server mode at a time.
+
+| Operating Mode | Startup Command |
+| --- | --- |
+| Personal AI | `.\start.cmd` |
+| Hybrid AI | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start-hybrid.ps1` |
+| Desktop Intelligence | `.\start-desktop.cmd` |
+| Computer Automation | `.\start-computer.cmd` |
+| Business Platform | `.\start-platform.cmd` |
+| Enterprise Coordinator | `.\start-enterprise.cmd` |
+| Native Desktop Client | `.\start-native.cmd` |
+| Scheduled Task Worker | `.\start-worker.cmd` |
+| Inference Worker | `.\start-inference-worker.cmd` |
+
+Native desktop clients require a running server.
+
+Enterprise workers require coordinator configuration
+and a private authentication secret.
+
+See PHASE19.md for secure first-administrator setup.
+
+### Step 8 - Linux and macOS
+
+Install Python, Git and Ollama, then run:
+
+```bash
+git clone https://github.com/navaneeth2805/JES-AI-OS.git
+cd JES-AI-OS
+bash install.sh
+ollama pull qwen3:4b-instruct
+bash start.sh
+```
+
+Open http://127.0.0.1:8765
+
+### Step 9 - Run Automated Tests
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt -r requirements-security.txt
+
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+### Step 10 - Troubleshooting
+
+Check Ollama models:
+
+```powershell
+ollama list
+```
+
+Test local inference:
+
+```powershell
+ollama run qwen3:4b-instruct
+```
+
+Enter /bye to exit the Ollama chat.
+
+Run system diagnostics:
+
+```powershell
+.\.venv\Scripts\python.exe doctor.py
+```
+
+Check server health from a second terminal:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8765/api/health
+```
+
+### Daily Startup
+
+After the first successful installation, simply open
+the project directory and run:
+
+```powershell
+.\start.cmd
+```
+
+You do not need to reinstall dependencies or download
+models every time.
+
+### Security and Privacy
+
+- Keep API keys private.
+- Never upload personal databases or conversation history.
+- Back up the data directory before upgrading.
+- Review all computer automation actions before approval.
+- Do not expose Ollama or unauthenticated JES servers publicly.
+
+### Release Status
+
+JES AI OS 2.1 is a release candidate containing the
+initial implementations of all 21 phases.
+
+The 500 specialist AI roles share configured AI models.
+
+Live cloud inference, target-platform compatibility,
+signed mobile builds and commercial production readiness
+require further verification.
+
+---
+
 # JES AI OS 2.0.0-rc.1 — Phase 20
 
 Start with [RELEASE.md](RELEASE.md) for setup, migration, API examples and release gates. This is a release candidate, not a public commercial launch. Historical instructions below are retained for feature-specific reference.
